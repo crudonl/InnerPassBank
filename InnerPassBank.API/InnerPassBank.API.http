@@ -1,0 +1,6 @@
+@InnerPassBank.API_HostAddress = http://localhost:5095
+
+GET {{InnerPassBank.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
