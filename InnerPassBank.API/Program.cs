@@ -15,7 +15,13 @@ namespace InnerPassBank.API
             builder.Services.AddDbContext<InnerPassDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-            builder.Services.AddControllers();
+            // Підключаємо налаштування JSON
+            builder.Services.AddControllers()
+                .AddJsonOptions(options =>
+                {
+                    // Ця опція каже: "Якщо бачиш цикл (об'єкт посилається сам на себе) - просто ігноруй його, не ламайся"
+                    options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
+                });
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
